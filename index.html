@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bushi: софтвер наместо тетратка</title>
 <meta name="description" content="Bushi прави софтвер за присуство, плати и фактури за фабрики, градежни и услужни компании во Македонија.">
+<!-- Demo: hidden from search engines. Remove this line when the site goes live. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#E6722E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -886,8 +887,8 @@ $('#ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)f
 $$('[data-hot]').forEach(b=>b.addEventListener('click',()=>flip(b.dataset.hot)));
 
 /* ── Contact ── */
-const PHONE='+38973222629';
-const FORM_ENDPOINT='';
+const PHONE='+38973222629';          // used by the Call and Viber buttons
+const FORM_ENDPOINT='';              // empty = demo, nothing is sent. Set to 'lead_submit.php' to send for real
 $$('[data-call]').forEach(a=>a.href='tel:'+PHONE);
 $$('[data-viber]').forEach(a=>a.href='viber://chat?number='+encodeURIComponent(PHONE));
 const form=$('#form');
@@ -904,7 +905,7 @@ form.addEventListener('submit',async e=>{
   if(bad.length)return $('#'+bad[0]).focus();
   $('#formE').hidden=true;
   if(FORM_ENDPOINT){
-
+    // Same field names lead_submit.php already receives.
     const d=new FormData(form);d.append('lang',lang);d.append('email','');d.append('website','');d.append('js_ok','1');
     if(sendPack)d.set('message',[d.get('message'),t('pkg')(eur(price().now))+' '+packNames().join(', ')].filter(Boolean).join('\n'));
     const b=$('[type=submit]',form);b.disabled=true;
